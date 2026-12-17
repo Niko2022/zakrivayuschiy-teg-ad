@@ -1,16 +1,332 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
 .page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  color: var(--text-color);
+  font-family: var(--main-font);
+  font-size: 18px;
+  line-height: normal;
+  font-variation-settings: "wght" var(--regular-font-weight);
+  background-color: var(--bg-color);
+  background-image: var(--page-background);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.section-width {
+  inline-size: var(--section-inline-size);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-block: 100px;
+  border: 2px solid var(--text-color);
+  padding-block: clamp(7.5rem, 7.3239rem + 0.7512vw, 8rem);
+  background-color: var(--bg-color);
+  text-align: center;
+}
+
+.header__title {
+  font-family: var(--accent-font);
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+  font-weight: var(--regular-font-weight);
+  line-height: 100%;
+  text-transform: uppercase;
+}
+
+.header__subtitle {
+  font-family: var(--accent-font);
+  font-size: clamp(0.875rem, 0.2179rem + 2.8037vw, 1.4375rem);
+  font-weight: var(--regular-font-weight);
+  line-height: 100%;
+  text-transform: uppercase;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  inline-size: 100%;
+}
+
+.card {
+  border: 2px solid var(--text-color);
+  background-color: var(--bg-color);
+}
+
+.card__title {
+  padding-block: 5px 7px;
+  padding-inline: 10px 0;
+  font-size: 18px;
+  line-height: 100%;
+  font-variation-settings: "wght" var(--bold-font-weight);
+}
+
+.card__img-container {
+  position: relative;
+  display: flex;
+  margin: 0;
+  border-block: 2px solid var(--text-color);
+  overflow: hidden;
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.label {
+  position: absolute;
+  inset-block-start: 26px;
+  inset-inline-end: 25px;
+  opacity: 50%;
+  color: var(--text-color);
+  font-family: var(--accent-font);
+  font-size: 14px;
+  font-weight: var(--regular-font-weight);
+  line-height: 100%;
+  text-shadow:
+    -1px 0 var(--label-stroke-color),
+    0 1px var(--label-stroke-color),
+    1px 0 var(--label-stroke-color),
+    0 -1px var(--label-stroke-color);
+  mix-blend-mode: hard-light;
+}
+
+@supports (-webkit-text-stroke: 1px var(--label-stroke-color)) or (text-stroke: 1px var(--label-stroke-color)) {
+  .label {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--label-stroke-color);
+    text-stroke: 1px var(--label-stroke-color);
+  }
+}
+
+.card__text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  padding: 25px;
+  line-height: 21px;
+}
+
+.card__buttons-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-inline-end: 25px;
+  padding-block-end: 26px;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border: 2px solid var(--text-color);
+  padding: 0;
+  color: var(--text-color);
+  font-family: var(--accent-font);
+  font-size: 14px;
+  font-weight: var(--regular-font-weight);
+  line-height: 90%;
+  background-color: var(--bg-color);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::after {
+  transform: scaleX(1);
+}
+
+.button:focus,
+.button:focus-visible {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
+}
+
+.floppy-icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  inline-size: 21px;
+  block-size: 21px;
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
+}
+
+.card__icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: 39px;
+  block-size: 38px;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  outline: 2px solid transparent;
+  cursor: pointer;
+  transition: outline 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  outline: 2px solid var(--accent-color);
+}
+
+.card__like-button {
+  inline-size: 130px;
+  block-size: 38px;
+}
+
+.save {
+  display: flex;
+  justify-content: center;
+  padding-block-end: 103px;
+}
+
+.save__button {
+  gap: 8px;
+  padding-block: 15px;
+  padding-inline: 20px;
+  text-transform: uppercase;
+}
+
+.dialog {
+  display: none;
+  margin: auto;
+  border: 2px solid var(--text-color);
+  padding: 30px;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-columns: min-content 234px;
+  align-items: center;
+  row-gap: 30px;
+  column-gap: 20px;
+  max-inline-size: none;
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.dialog__icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.dialog__text {
+  font-family: var(--accent-font);
+  font-size: 14px;
+  font-weight: var(--regular-font-weight);
+  line-height: 150%;
+  text-transform: uppercase;
+}
+
+.dialog__button {
+  grid-column: 1 / -1;
+  block-size: 38px;
+  text-transform: uppercase;
+}
+
+.filter-brightness {
+  filter: brightness(1.35);
+}
+
+.filter-contrast {
+  filter: contrast(1.6);
+}
+
+.filter-opacity {
+  filter: opacity(0.55);
+}
+
+.filter-grayscale {
+  filter: grayscale(1);
+}
+
+.filter-saturate {
+  filter: saturate(2.2);
+}
+
+.filter-hue-rotate {
+  filter: hue-rotate(90deg);
+}
+
+.filter-sepia {
+  filter: sepia(0.85);
+}
+
+.filter-mix {
+  filter: invert(1) hue-rotate(180deg) saturate(1.4);
+}
+
+@media (width <= 375px) {
+  .header__title {
+    font-size: clamp(2.1875rem, -2.9034rem + 25.4545vw, 3.0625rem);
+  }
+
+  .label {
+    inset-block-start: 23px;
+    inset-inline-end: 11px;
+  }
+
+  .card__title {
+    padding-block: 5px 3px;
+    line-height: 122%;
+  }
+
+  .save__button {
+    flex-direction: column;
+  }
+
+  .save__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .dialog[open] {
+    grid-template-columns: min-content 198px;
+    padding-inline: clamp(0.3125rem, -10.9602rem + 56.3636vw, 2.25rem);
+  }
 }
