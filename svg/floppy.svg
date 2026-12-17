@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Символ дискеты для <use>: цвет наследуется через currentColor -->
   <symbol id="floppy" viewBox="0 0 21 21">
     <path
       fill="currentColor"

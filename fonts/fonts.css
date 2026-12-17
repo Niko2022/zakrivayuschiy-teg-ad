@@ -1,3 +1,4 @@
+/* Пиксельный шрифт для логотипа, заголовков и кнопок */
 @font-face {
   font-family: "PressStart2P";
   src: url("./PressStart2P-Regular.woff") format("woff");
@@ -6,8 +7,10 @@
   font-display: swap;
 }
 
+/* Вариативный шрифт для основного текста, поддерживает вес 400–785 */
 @font-face {
   font-family: "Inter-Variable";
+  /* Два формата записи — для нового и старого синтаксиса вариаций */
   src:
     url("./Inter-Variable.woff2") format("woff2 supports variations"),
     url("./Inter-Variable.woff2") format("woff2-variations");

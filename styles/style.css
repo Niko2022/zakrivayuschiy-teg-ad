@@ -1,3 +1,6 @@
+/* Основные стили: шапка, карточки, кнопки, модалка и фильтры */
+
+/* Страница: колонка по центру, фон и базовый шрифт */
 .page {
   display: flex;
   flex-direction: column;
@@ -16,10 +19,12 @@
   background-attachment: fixed;
 }
 
+/* Общая резиновая ширина шапки, карточек и блока сохранения */
 .section-width {
   inline-size: var(--section-inline-size);
 }
 
+/* Шапка с логотипом и подзаголовком */
 .header {
   display: flex;
   flex-direction: column;
@@ -49,6 +54,7 @@
   text-transform: uppercase;
 }
 
+/* Лента карточек */
 .content {
   display: flex;
   flex-direction: column;
@@ -57,6 +63,7 @@
   inline-size: 100%;
 }
 
+/* Карточка воспоминания */
 .card {
   border: 2px solid var(--text-color);
   background-color: var(--bg-color);
@@ -70,6 +77,7 @@
   font-variation-settings: "wght" var(--bold-font-weight);
 }
 
+/* Квадратная иллюстрация с рамкой */
 .card__img-container {
   position: relative;
   display: flex;
@@ -87,6 +95,7 @@
   object-position: center;
 }
 
+/* Лейбл поверх картинки: полупрозрачный, с обводкой и blend-mode */
 .label {
   position: absolute;
   inset-block-start: 26px;
@@ -105,6 +114,7 @@
   mix-blend-mode: hard-light;
 }
 
+/* Где есть text-stroke — используем его вместо text-shadow */
 @supports (-webkit-text-stroke: 1px var(--label-stroke-color)) or (text-stroke: 1px var(--label-stroke-color)) {
   .label {
     text-shadow: none;
@@ -113,6 +123,7 @@
   }
 }
 
+/* Текст карточки: два абзаца с отступом */
 .card__text-container {
   display: flex;
   flex-direction: column;
@@ -121,6 +132,7 @@
   line-height: 21px;
 }
 
+/* Кнопки лайка справа под текстом */
 .card__buttons-container {
   display: flex;
   align-items: center;
@@ -130,6 +142,7 @@
   padding-block-end: 26px;
 }
 
+/* Общая кнопка: Like, «Сохранить на память», «ОК» */
 .button {
   position: relative;
   display: flex;
@@ -149,6 +162,7 @@
   transition: box-shadow 0.3s ease;
 }
 
+/* Чёрная заливка, которая растёт слева направо при наведении */
 .button::after {
   content: "";
   position: absolute;
@@ -164,12 +178,14 @@
   transform: scaleX(1);
 }
 
+/* Фокус: убираем outline и показываем смещённую тень */
 .button:focus,
 .button:focus-visible {
   outline: none;
   box-shadow: 2px 2px 0 var(--accent-color);
 }
 
+/* Текст кнопки поверх заливки: difference сохраняет контраст */
 .button__text {
   position: relative;
   z-index: 1;
@@ -177,6 +193,7 @@
   mix-blend-mode: difference;
 }
 
+/* Иконка дискеты: тот же цвет и blend-mode, что у текста */
 .floppy-icon {
   position: relative;
   z-index: 1;
@@ -187,6 +204,7 @@
   mix-blend-mode: difference;
 }
 
+/* Кнопка вокруг сердца: без рамки, фокус только с клавиатуры */
 .card__icon-button {
   display: flex;
   align-items: center;
@@ -210,11 +228,13 @@
   outline: 2px solid var(--accent-color);
 }
 
+/* Размеры кнопки Like по макету */
 .card__like-button {
   inline-size: 130px;
   block-size: 38px;
 }
 
+/* Блок с кнопкой сохранения внизу страницы */
 .save {
   display: flex;
   justify-content: center;
@@ -228,6 +248,7 @@
   text-transform: uppercase;
 }
 
+/* Модальное окно на <dialog> */
 .dialog {
   display: none;
   margin: auto;
@@ -237,6 +258,7 @@
   background-color: var(--bg-color);
 }
 
+/* Открытая модалка: сетка «иконка + текст», кнопка на всю ширину */
 .dialog[open] {
   display: grid;
   grid-template-columns: min-content 234px;
@@ -246,6 +268,7 @@
   max-inline-size: none;
 }
 
+/* Затемнение фона под модалкой */
 .dialog::backdrop {
   background-color: rgb(0 0 0 / 0.75);
 }
@@ -269,6 +292,7 @@
   text-transform: uppercase;
 }
 
+/* Восемь разных фильтров для иллюстраций */
 .filter-brightness {
   filter: brightness(1.35);
 }
@@ -301,6 +325,7 @@
   filter: invert(1) hue-rotate(180deg) saturate(1.4);
 }
 
+/* Мобильные правки для 375px и уже */
 @media (width <= 375px) {
   .header__title {
     font-size: clamp(2.1875rem, -2.9034rem + 25.4545vw, 3.0625rem);

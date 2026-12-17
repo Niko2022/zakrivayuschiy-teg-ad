@@ -8,9 +8,11 @@
       content="Закрывающий тег — проектная работа о пути в вёрстке: восемь карточек с воспоминаниями и состояниями."
     />
     <title>Закрывающий тег</title>
+    <!-- Иконки сайта: ICO, SVG и иконка для iOS -->
     <link rel="icon" href="./images/favicon.ico" sizes="any" />
     <link rel="icon" href="./svg/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./images/mobile-icon.png" />
+    <!-- Порядок важен: шрифты → переменные → сброс → стили → анимации -->
     <link rel="stylesheet" href="./fonts/fonts.css" />
     <link rel="stylesheet" href="./styles/variables.css" />
     <link rel="stylesheet" href="./styles/globals.css" />
@@ -18,11 +20,14 @@
     <link rel="stylesheet" href="./styles/animations.css" />
   </head>
   <body class="page">
+    <!-- Шапка с логотипом и подзаголовком -->
     <header class="header section-width">
       <h1 class="header__title">&lt;/HTML&gt;</h1>
       <h2 class="header__subtitle">закрывающий тег</h2>
     </header>
+    <!-- Лента из восьми карточек -->
     <main class="content">
+      <!-- Карточка: заголовок, иллюстрация с лейблом, текст и кнопки лайка -->
       <article class="card section-width">
         <h3 class="card__title">Фритрек и нулевой спринт: Подготовка к работе</h3>
         <figure class="card__img-container">
@@ -49,6 +54,7 @@
             стало ясно, что я хочу дойти до конца.
           </p>
         </div>
+        <!-- Классы кнопок и svg важны для scripts/like.js -->
         <div class="card__buttons-container">
           <button class="card__icon-button" type="button" aria-label="Поставить лайк">
             <svg
@@ -584,6 +590,7 @@
         </div>
       </article>
 
+      <!-- Кнопка сохранения и модальное окно -->
       <div class="save section-width">
         <button
           class="save__button button"
@@ -604,6 +611,7 @@
       </div>
     </main>
 
+    <!-- Модалка на <dialog>: открывается через showModal() из scripts/dialog.js -->
     <dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
       <svg
         class="floppy-icon dialog__icon"
@@ -621,6 +629,7 @@
       </button>
     </dialog>
 
+    <!-- like.js из стартера не меняем; dialog.js управляет модалкой -->
     <script src="./scripts/like.js"></script>
     <script src="./scripts/dialog.js"></script>
   </body>

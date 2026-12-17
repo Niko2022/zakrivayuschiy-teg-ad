@@ -1,9 +1,11 @@
 :root {
+  /* Шрифты и их веса */
   --main-font: "Inter-Variable", sans-serif;
   --accent-font: "PressStart2P", monospace;
   --regular-font-weight: 400;
   --bold-font-weight: 700;
 
+  /* Цвета */
   --text-color: #000;
   --bg-color: #fff;
   --accent-color: #000;
@@ -12,8 +14,10 @@
   --contour-color: #000;
   --animation-fill-color: #f00;
 
+  /* Резиновая ширина шапки, карточек и блока сохранения: 375–700px */
   --section-inline-size: clamp(23.4375rem, 16.2852rem + 30.5164vw, 43.75rem);
 
+  /* Фон: две сетки поверх вертикального градиента */
   --page-background:
     repeating-linear-gradient(
       to right,
@@ -28,6 +32,7 @@
     linear-gradient(to bottom, #e7e7e7 0.01%, #1a1a1a);
 }
 
+/* На экранах 375px и уже контент занимает всю ширину */
 @media (width <= 375px) {
   :root {
     --section-inline-size: 100%;
